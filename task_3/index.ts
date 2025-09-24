@@ -45,3 +45,23 @@ const BALLONS: { [key: string]: BallonI } = {
 };
 
 // Ваш код здесь
+async function getTotalPublicBallons() {
+    const publicBallons = Object.values(BALLONS).filter(ballon => ballon.isPublic);
+    console.log('Публичные шарики:', publicBallons);
+    
+    const promises = publicBallons.map(ballon => fetchBallonAmount(ballon.id));
+
+    const results = await Promise.all(promises);
+    console.log('Результаты запросов:', results);
+    
+    const total = results.reduce((sum, amount) => sum + amount, 0);
+    return total;
+}
+
+getTotalPublicBallons()
+    .then(total => {
+        console.log('Общее количество публичных шариков:', total);
+    })
+    .catch(error => {
+        console.error('Произошла ошибка:', error);
+    });
